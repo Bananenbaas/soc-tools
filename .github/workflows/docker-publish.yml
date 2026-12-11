@@ -35,7 +35,7 @@ jobs:
             type=semver,pattern={{major}}
             type=sha
       - uses: docker/setup-qemu-action@1f40c72289eff860ee54a304f1438e3cff362e0a # v4.3.0
-      # Pre-pull de BuildKit-image met retries — een transiente Docker Hub-timeout liet setup-buildx eerder falen.
+      # Pre-pull de BuildKit-image met retries. Een transiente Docker Hub-timeout liet setup-buildx eerder falen.
       - name: Pre-pull BuildKit image
         run: |
           for attempt in 1 2 3; do

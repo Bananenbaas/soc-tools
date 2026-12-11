@@ -1,4 +1,4 @@
-// Auto-built data — do not edit manually. Rebuild with scripts/generate-mitre-catalog.mjs from the official MITRE ATT&CK Enterprise STIX bundle.
+// Auto-built data. Do not edit manually. Rebuild with scripts/generate-mitre-catalog.mjs from the official MITRE ATT&CK Enterprise STIX bundle.
 
 export interface AttackTechnique {
   readonly id: string

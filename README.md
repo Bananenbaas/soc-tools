@@ -5,7 +5,7 @@
 [![Latest release](https://img.shields.io/github/v/release/Bananenbaas/soc-tools)](https://github.com/Bananenbaas/soc-tools/releases)
 [![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-live-F38020?logo=cloudflare&logoColor=white)](https://soc-tools.pages.dev)
 
-SOC-Tools is an open-source collection of focused, client-side utilities for security operations center analysts — encoding/decoding, hashing, IOC extraction, JWT/PowerShell/Windows-event inspection, network-log exploration, and JavaScript deobfuscation.
+SOC-Tools is an open-source collection of focused, client-side utilities for security operations center analysts: encoding/decoding, hashing, IOC extraction, JWT/PowerShell/Windows-event inspection, network-log exploration, and JavaScript deobfuscation.
 
 The tools run entirely in the browser and do not send your input over the network. Browser extensions, hosting infrastructure, or future integrations may affect that boundary, so review the deployment and source before handling sensitive data.
 
@@ -14,14 +14,14 @@ Repository: [github.com/Bananenbaas/soc-tools](https://github.com/Bananenbaas/so
 
 ## Tools
 
-- **Encoding** — Base64, Hex, and URL encode/decode
-- **Inspection** — JWT inspect (no signature verification) and a PowerShell EncodedCommand decoder
-- **Hashing** — MD5 and SHA-1/256/384/512 digests via the Web Crypto API
-- **Threat intelligence** — Defang/refang and an IOC Extractor & Normalizer
-- **Time** — Timestamp converter (Unix, Windows FILETIME, UTC and Europe/Amsterdam)
-- **Network** — Zeek/Suricata Log Explorer
-- **Windows / DFIR** — Windows Event XML Parser and Command-Line Analyzer
-- **Deobfuscation** — JavaScript Deobfuscator (static peeling plus an optional, isolated QuickJS-WASM sandbox)
+- **Encoding**: Base64, Hex, and URL encode/decode
+- **Inspection**: JWT inspect (no signature verification) and a PowerShell EncodedCommand decoder
+- **Hashing**: MD5 and SHA-1/256/384/512 digests via the Web Crypto API
+- **Threat intelligence**: Defang/refang and an IOC Extractor & Normalizer
+- **Time**: Timestamp converter (Unix, Windows FILETIME, UTC and Europe/Amsterdam)
+- **Network**: Zeek/Suricata Log Explorer
+- **Windows / DFIR**: Windows Event XML Parser and Command-Line Analyzer
+- **Deobfuscation**: JavaScript Deobfuscator (static peeling plus an optional, isolated QuickJS-WASM sandbox)
 
 ## Development
 

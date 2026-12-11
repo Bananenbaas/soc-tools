@@ -43,7 +43,7 @@ function renderOutput(): string {
       `${t('tools.ipcidr.fields.networkExpanded')}: ${info.networkExpanded}`,
     )
   }
-  lines.push('', `[ ${t('tools.ipcidr.sections.classification')} ]`, `${t(`tools.ipcidr.classifications.${classification.kind}`)} — ${classification.matchedRange}`)
+  lines.push('', `[ ${t('tools.ipcidr.sections.classification')} ]`, `${t(`tools.ipcidr.classifications.${classification.kind}`)}: ${classification.matchedRange}`)
   if (membershipIp.value.trim()) {
     const inside = isIpInCidr(membershipIp.value.trim(), address.value)
     lines.push('', `[ ${t('tools.ipcidr.sections.membership')} ]`, t(inside ? 'tools.ipcidr.membershipInside' : 'tools.ipcidr.membershipOutside', { ip: membershipIp.value.trim(), cidr: `${info.network}/${info.prefixLength}` }))

@@ -24,7 +24,7 @@ const catalog = bundle.objects
   .sort((a, b) => a.id.localeCompare(b.id, 'en'))
 
 const metadata = { version: collection?.x_mitre_version ?? 'unknown', date: (collection?.modified ?? bundle.objects.find((object) => object.type === 'x-mitre-matrix')?.modified ?? '').slice(0, 10) }
-const header = `// Auto-built data — do not edit manually. Rebuild with scripts/generate-mitre-catalog.mjs from the official MITRE ATT&CK Enterprise STIX bundle.\n\nexport interface AttackTechnique {\n  readonly id: string\n  readonly name: string\n  readonly tactics: readonly string[]\n  readonly url: string\n}\n\nexport interface AttackCatalogMetadata {\n  readonly version: string\n  readonly date: string\n}\n\nexport const attackCatalogMetadata: AttackCatalogMetadata = ${JSON.stringify(metadata)} as const\n\nexport const attackCatalog: readonly AttackTechnique[] = `
+const header = `// Auto-built data. Do not edit manually. Rebuild with scripts/generate-mitre-catalog.mjs from the official MITRE ATT&CK Enterprise STIX bundle.\n\nexport interface AttackTechnique {\n  readonly id: string\n  readonly name: string\n  readonly tactics: readonly string[]\n  readonly url: string\n}\n\nexport interface AttackCatalogMetadata {\n  readonly version: string\n  readonly date: string\n}\n\nexport const attackCatalogMetadata: AttackCatalogMetadata = ${JSON.stringify(metadata)} as const\n\nexport const attackCatalog: readonly AttackTechnique[] = `
 const content = `${header}${JSON.stringify(catalog)} as const\n`
 await writeFile(outputPath, content)
 console.log(`Generated ${catalog.length} ATT&CK techniques (${collection?.x_mitre_version ?? 'unknown'}, ${(collection?.modified ?? '').slice(0, 10)})`)

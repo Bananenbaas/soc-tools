@@ -20,7 +20,7 @@ require no account. There is no backend to compromise in this phase.
   (encoded payloads, tokens, indicators). That data must not leak off the page:
   not into URLs, browser history, logs, error messages, analytics, or the network.
 - **The integrity of the delivered application.** The code the user runs must be
-  the code we shipped — not something injected via a compromised dependency,
+  the code we shipped, not something injected via a compromised dependency,
   a third-party CDN, or a cross-frame attack.
 
 ## In scope (MVP)
@@ -32,7 +32,7 @@ require no account. There is no backend to compromise in this phase.
 | **Untrusted JavaScript submitted for deobfuscation** | Static transforms never evaluate input. Execution is explicit opt-in and occurs in a fresh QuickJS-WASM runtime and context inside a Web Worker, with no DOM, network, storage, Node, or other host bindings. The only bridges capture `eval`, `Function`, and `console` arguments as data. CPU interrupt, memory, and stack limits constrain the VM; terminating the worker provides an independent wall-clock backstop. Captured `eval` and `Function` bodies are returned instead of being executed. |
 | **Data leaking into history / logs / errors** | Tool input is never placed in the URL, never logged, and never sent to analytics. Error messages describe the failure, not the data. |
 | **Clickjacking** | `frame-ancestors` in the CSP (with `X-Frame-Options` for older clients) to prevent the app being framed by a hostile site. |
-| **Supply-chain compromise of dependencies** | No third-party CDNs for scripts, fonts, icons, or images — everything is bundled. Lockfile committed; dependency advisories tracked; base tooling pinned. |
+| **Supply-chain compromise of dependencies** | No third-party CDNs for scripts, fonts, icons, or images. Everything is bundled. Lockfile committed; dependency advisories tracked; base tooling pinned. |
 
 ## Content Security Policy (design target)
 
@@ -58,7 +58,7 @@ These are stated openly so users can make an informed decision:
   data. This is the most important limitation to understand.
 - **Malicious plugins.** The MVP has no plugin system. When an external plugin
   architecture arrives (a later phase), a self-hoster who installs a hostile
-  package is trusting that package — the architecture limits runtime injection by
+  package is trusting that package. The architecture limits runtime injection by
   visitors, not a deliberate choice to add malicious code.
 - **Archive / decompression bombs.** The MVP has no archive or decompression
   support, so this class does not apply yet.
@@ -68,7 +68,7 @@ These are stated openly so users can make an informed decision:
 ## On the "client-side" claim
 
 "Everything runs client-side" is a strong and genuine property, but it is **not a
-silver bullet**. It means our servers never receive the data — it does not mean the
+silver bullet**. It means our servers never receive the data. It does not mean the
 data is safe in every situation. A compromised endpoint, a malicious extension, or
 shoulder-surfing all sit outside what the application can control. Treat SOC-Tools
 as a convenient, transparent processing surface, not as a vault: do not enter
