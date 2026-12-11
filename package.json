@@ -1,6 +1,6 @@
 {
   "name": "soc-tools",
-  "version": "1.8.11",
+  "version": "1.8.12",
   "private": true,
   "description": "Client-side tools for security operations center analysts.",
   "license": "MIT",
@@ -28,19 +28,19 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.62.1",
-    "@tailwindcss/vite": "^4.0.0",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "26.6.12",
-    "@vitejs/plugin-vue": "^6.0.0",
-    "eslint": "^10.8.0",
-    "eslint-plugin-vue": "^10.10.0",
-    "globals": "^17.9.0",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
     "happy-dom": "^21.0.4",
-    "tailwindcss": "^4.0.0",
-    "typescript": "^5.9.0",
-    "typescript-eslint": "^8.66.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
     "vite": "8.4.2",
-    "vitest": "4.1.11",
-    "vue-tsc": "^3.3.9"
+    "vitest": "5.1.2",
+    "vue-tsc": "^3.4.1"
   }
 }

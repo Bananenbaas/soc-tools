@@ -9,6 +9,21 @@ updates:
         dependency-type: production
       npm-development:
         dependency-type: development
+    ignore:
+      # typescript-eslint 8 declares a peer range of typescript >=4.8.4 <6.1.0, so a
+      # TypeScript 7 update cannot install and takes the whole development group with it.
+      # Drop this entry once typescript-eslint supports the next TypeScript major.
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      docker:
+        patterns:
+          - "*"
   - package-ecosystem: github-actions
     directory: /
     schedule:

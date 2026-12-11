@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.12] - 2026-12-11
+
+### Security
+
+- Updated Vitest to 5.1.2, which closes the moderate code-injection advisory (GHSA-9cwx-2883-4wfx) in the unauthenticated manual mock registration of `@vitest/mocker`. This was the last open dependency advisory on the repository; `npm audit` now reports no findings at any level. Test tooling only, the shipped client bundle is unaffected. The 1.8.9 note about staying on the 4.1.x line no longer applies: the full suite of 194 tests passes on 5.1.2.
+- Refreshed the pinned commit hashes of the workflow actions: actions/setup-node 7.1.0, docker/login-action 4.8.0, docker/setup-qemu-action 4.4.0, docker/setup-buildx-action 4.4.1 and docker/build-push-action 7.4.0. Each hash was checked against the tag it claims to be in the upstream repository.
+
+### Changed
+
+- Build and test tooling updated: TypeScript 6.0.3, vue-tsc 3.4.1, ESLint 10.16.0, typescript-eslint 8.75.0, Playwright 1.66.0, Tailwind CSS 4.3.5, @vitejs/plugin-vue 6.1.1, eslint-plugin-vue 10.13.0 and globals 17.15.0. None of these reach the browser bundle.
+- All declared dependency ranges again match the versions that are actually installed, so a dependency update request no longer stays open because only the lockfile moved.
+- The Docker base images are now covered by the weekly dependency update requests. `Dockerfile` pins `node:24-alpine` and `nginx:1.27-alpine` by digest, and until now nothing watched those digests for new security releases.
+- TypeScript major updates are no longer requested. typescript-eslint 8 declares a peer range of `typescript >=4.8.4 <6.1.0`, so a TypeScript 7 update cannot install, and because the development dependencies arrive as one grouped request it also blocked every other update in that group. The restriction is documented in `.github/dependabot.yml` and can be removed once typescript-eslint supports the next major.
+
+### Fixed
+
+- The Vite config imports `package.json` with an explicit `with { type: 'json' }` attribute. Without it, the configuration loader that Vite plans to make the default warns on every test run.
+
 ## [1.8.11] - 2026-12-11
 
 ### Security
