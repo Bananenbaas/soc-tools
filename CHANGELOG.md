@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.11] - 2026-12-11
+
+### Security
+
+- Updated vue-i18n to 11.4.29, which closes four high severity cross-site scripting advisories in the `escapeParameter` and `sanitizeTranslatedHtml` handling. vue-i18n ships in the browser bundle, so this is the most important part of this release.
+- Updated Vue to 3.5.47 (cross-site scripting through an incomplete attribute-name check in `@vue/server-renderer`), Vite to 8.4.2, happy-dom to 21.0.4, and refreshed the transitively included cross-spawn, brace-expansion, source-map-js and ws packages. `npm audit` previously reported one critical and twelve high findings and now reports none at either level.
+
+### Fixed
+
+- The weekly ATT&CK catalog refresh runs again. The job commits to a fixed branch that the checkout never fetches, so the lease on its forced push had no baseline and every run since 2 November was rejected as stale. The push now overwrites that branch, which only ever holds regenerated upstream data, and the job no longer tries to open a second pull request when one is already waiting.
+
+### Changed
+
+- Dependency maintenance: vue-router 5.7.0 and @types/node 26.6.12.
+- Tidied the punctuation in the documentation and the interface text.
+
 ## [1.8.10] - 2026-09-20
 
 ### Changed
@@ -28,18 +44,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- MITRE ATT&CK Mapper: paste evidence or technique IDs (e.g. `T1059.001`) and get an informational mapping against a bundled, offline ATT&CK Enterprise catalog (v19.2) — recognised techniques with their name, tactic(s) and reference URL, unknown IDs flagged separately, optional grouping by tactic, a technique search, and CSV/Markdown export. Everything is bundled and runs in the browser; nothing connects. A scheduled workflow rebuilds the catalog from the official MITRE ATT&CK STIX bundle and opens a pull request when it changes, so the data stays current without a manual step.
+- MITRE ATT&CK Mapper: paste evidence or technique IDs (e.g. `T1059.001`) and get an informational mapping against a bundled, offline ATT&CK Enterprise catalog (v19.2): recognised techniques with their name, tactic(s) and reference URL, unknown IDs flagged separately, optional grouping by tactic, a technique search, and CSV/Markdown export. Everything is bundled and runs in the browser; nothing connects. A scheduled workflow rebuilds the catalog from the official MITRE ATT&CK STIX bundle and opens a pull request when it changes, so the data stays current without a manual step.
 
 ### Security
 
 - Upgraded the transitively-included `nanoid` to a patched release (via a bounded `^5.1.6` override) to close a high-severity denial-of-service advisory (an infinite loop in `customAlphabet`/`customRandom` when the size is 0) that entered through the Vite 8.2 bump; `npm audit --audit-level=high` is clean again. The override is bounded to the patched major so it cannot silently jump to a future breaking release.
-- Hardened the two inline-`<script>` extraction regexes (theme-asset generator and the CSP-hash e2e test) so their closing tag tolerates attributes/whitespace, resolving the CodeQL "Bad HTML filtering regexp" findings. The extracted script content — and therefore the CSP hash — is unchanged.
+- Hardened the two inline-`<script>` extraction regexes (theme-asset generator and the CSP-hash e2e test) so their closing tag tolerates attributes/whitespace, resolving the CodeQL "Bad HTML filtering regexp" findings. The extracted script content, and therefore the CSP hash, is unchanged.
 
 ## [1.8.7] - 2026-08-08
 
 ### Added
 
-- Command & Query Reference: a bundled, offline, wizard-style cheat-sheet for HTB CDSA study and practical HTB work. Navigate five topics — Connect (HTB VPN/SSH/RDP/WinRM), Enumerate (nmap/web/SMB), SIEM queries (Splunk SPL, Kusto KQL, Elastic KQL/Lucene patterns aligned with the Query Wizard), Linux log analysis / DFIR, and Windows/AD (key Event IDs, Sysmon, PowerShell) — or search across all of them, and copy any command. Everything is bundled and offline; nothing runs or connects, and the commands are reference patterns to adapt.
+- Command & Query Reference: a bundled, offline, wizard-style cheat-sheet for HTB CDSA study and practical HTB work. Navigate five topics: Connect (HTB VPN/SSH/RDP/WinRM), Enumerate (nmap/web/SMB), SIEM queries (Splunk SPL, Kusto KQL, Elastic KQL/Lucene patterns aligned with the Query Wizard), Linux log analysis / DFIR, and Windows/AD (key Event IDs, Sysmon, PowerShell), or search across all of them, and copy any command. Everything is bundled and offline; nothing runs or connects, and the commands are reference patterns to adapt.
 
 ## [1.8.6] - 2026-08-08
 
@@ -67,7 +83,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- Hardened the build-time plugin contract so an invalid or hostile plugin is rejected before it can ship. Plugin validation now checks each tool's declared name/description translation keys resolve in both locales, validates plugin and theme ids (grammar and uniqueness), tool routes (shape, and no collision with reserved app routes), and capabilities (must be known — an unknown capability is a validation error, not a runtime crash); a plugin can no longer overwrite core or another plugin's translation keys, and theme ids are constrained so they cannot inject CSS into the generated stylesheet. Plugin configuration is read with own-property checks only, so an inherited enable/disable list cannot silently take effect.
+- Hardened the build-time plugin contract so an invalid or hostile plugin is rejected before it can ship. Plugin validation now checks each tool's declared name/description translation keys resolve in both locales, validates plugin and theme ids (grammar and uniqueness), tool routes (shape, and no collision with reserved app routes), and capabilities (must be known: an unknown capability is a validation error, not a runtime crash); a plugin can no longer overwrite core or another plugin's translation keys, and theme ids are constrained so they cannot inject CSS into the generated stylesheet. Plugin configuration is read with own-property checks only, so an inherited enable/disable list cannot silently take effect.
 
 ### Fixed
 
@@ -91,17 +107,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The theme and language pickers in the top bar are now readable in the dark themes: their native dropdown option lists used a transparent (white) background under the themes' light text, making the options unreadable. The controls and their option lists now use a solid themed background.
-- The I/O editor text (tool input and output) is now readable in every theme's light mode. The Terminal theme still forced light editor text — a leftover from when it kept a dark editor well in light mode — which was unreadable on the now-light editor surface; the editor now simply follows the theme's primary text color in all themes and modes.
+- The I/O editor text (tool input and output) is now readable in every theme's light mode. The Terminal theme still forced light editor text, a leftover from when it kept a dark editor well in light mode, which was unreadable on the now-light editor surface; the editor now simply follows the theme's primary text color in all themes and modes.
 
 ## [1.8.0] - 2026-08-04
 
 ### Added
 
-- Themes are now fully first-class plugin content, on par with tools: a plugin can provide a complete theme (its light and dark token records), and the theme's CSS is generated from those records at build time and shipped as a normal self-hosted stylesheet — so a plugin theme actually renders without hand-editing the global styles. The plugin authoring guide (`docs/PLUGINS.md`) documents this, and `examples/example-plugin/` illustrates a plugin that provides both a tool and a theme.
+- Themes are now fully first-class plugin content, on par with tools: a plugin can provide a complete theme (its light and dark token records), and the theme's CSS is generated from those records at build time and shipped as a normal self-hosted stylesheet, so a plugin theme actually renders without hand-editing the global styles. The plugin authoring guide (`docs/PLUGINS.md`) documents this, and `examples/example-plugin/` illustrates a plugin that provides both a tool and a theme.
 
 ### Changed
 
-- The four built-in themes (Terminal, Slate, Frost, High contrast) are now generated from their plugin theme definitions instead of hand-written CSS blocks, with an automated test asserting the generated CSS is byte-for-byte identical to the previous values — so the existing themes are visually unchanged. The Content-Security-Policy is unchanged (the theme-name allowlist in the boot script is derived from the registered themes, with its hash updated accordingly).
+- The four built-in themes (Terminal, Slate, Frost, High contrast) are now generated from their plugin theme definitions instead of hand-written CSS blocks, with an automated test asserting the generated CSS is byte-for-byte identical to the previous values, so the existing themes are visually unchanged. The Content-Security-Policy is unchanged (the theme-name allowlist in the boot script is derived from the registered themes, with its hash updated accordingly).
 
 ## [1.7.1] - 2026-08-04
 
@@ -113,13 +129,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Plugin capabilities are now tied to the Content-Security-Policy by a build-time guard: a plugin declares the extra capabilities it needs (currently `wasm` → `wasm-unsafe-eval`), and the build fails if the shipped CSP does not match exactly what the enabled plugins require — no missing directive that would break a capability, and no unjustified eval-like directive. Capabilities are the single source of truth for the CSP's eval-like exceptions.
+- Plugin capabilities are now tied to the Content-Security-Policy by a build-time guard: a plugin declares the extra capabilities it needs (currently `wasm` → `wasm-unsafe-eval`), and the build fails if the shipped CSP does not match exactly what the enabled plugins require: no missing directive that would break a capability, and no unjustified eval-like directive. Capabilities are the single source of truth for the CSP's eval-like exceptions.
 - An Open-source / Licenses page (`/licenses`, linked from the sidebar) listing each enabled plugin's name, version, and SPDX license, noting that the core is MIT and third-party plugins may differ.
 - A plugin authoring guide (`docs/PLUGINS.md`) covering the manifest shape, discovery, the `soc-tools.config.ts` enable/disable, the enforced validation rules, the capability/CSP relationship, and the client-side constraints.
 
 ### Security
 
-- The production build no longer bundles Vite's `fetch()`-based module-preload polyfill, and a build-artifact test asserts the built `index.html` contains no module-preload/preload links and that the shipped CSP keeps `connect-src 'none'` — so a future change cannot silently reintroduce a runtime network path.
+- The production build no longer bundles Vite's `fetch()`-based module-preload polyfill, and a build-artifact test asserts the built `index.html` contains no module-preload/preload links and that the shipped CSP keeps `connect-src 'none'`, so a future change cannot silently reintroduce a runtime network path.
 
 ### Fixed
 
@@ -143,7 +159,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Build-time plugin architecture. Tools and themes are now provided by plugins that are auto-discovered at build time and validated before the app initializes: a plugin manifest declares its id, version, SPDX license, targeted plugin-API version, the tools/themes it provides, and its own English/Dutch messages. The build fails fast if any plugin is invalid (duplicate id or route, missing translations, incompatible API/core version, malformed shape). The 22 existing tools are shipped as the first-party "core" plugin, so nothing changes for users — routes, ids, and behavior are identical.
+- Build-time plugin architecture. Tools and themes are now provided by plugins that are auto-discovered at build time and validated before the app initializes: a plugin manifest declares its id, version, SPDX license, targeted plugin-API version, the tools/themes it provides, and its own English/Dutch messages. The build fails fast if any plugin is invalid (duplicate id or route, missing translations, incompatible API/core version, malformed shape). The 22 existing tools are shipped as the first-party "core" plugin, so nothing changes for users: routes, ids, and behavior are identical.
 - `soc-tools.config.ts` lets a self-hoster enable or disable tools by id without patching the core; a disabled tool disappears from the catalog, navigation, and router with no dead route. Missing config enables everything (fail-safe).
 - Per-tool runtime error isolation: an error inside one tool now shows a contained message instead of taking down the whole app.
 
@@ -162,7 +178,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Tool form controls (inputs, selects, textareas) were referencing CSS custom properties that were never defined, so their backgrounds and borders were dropped and the fields could be nearly invisible — worst in the Terminal theme. The aliases are now defined against real theme tokens, so every tool's fields render clearly in all four themes and both light and dark modes. Native `<select>` dropdowns are now legible in every theme.
+- Tool form controls (inputs, selects, textareas) were referencing CSS custom properties that were never defined, so their backgrounds and borders were dropped and the fields could be nearly invisible, worst in the Terminal theme. The aliases are now defined against real theme tokens, so every tool's fields render clearly in all four themes and both light and dark modes. Native `<select>` dropdowns are now legible in every theme.
 - The Terminal theme no longer keeps a dark editor well in light mode; its light mode now uses light panels like the other themes, so every tool looks right in Terminal light.
 - The SIEM Query Wizard now renders its form on normal themed surfaces instead of the dark I/O well (which was unreadable in light mode), with the intent scenarios and SIEM dialects shown as clearly-bordered, selectable tiles, tidier spacing, and a centered working column.
 
@@ -180,40 +196,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- JSON Formatter & Inspector: pretty-print (2/4/tab indent) or minify JSON, validate with a precise line:column error and excerpt, sort keys recursively, format newline-delimited JSON (JSONL/NDJSON) with a record count, flatten to dotted leaf paths for nested-log triage, escape/unescape JSON string values, and see size/depth/key statistics. String values that look like Base64 or a JWT are decoded as an informational preview only — nothing is executed, verified, or classified.
-- Certificate (PEM / X.509) Inspector: parse a PEM or Base64 X.509 certificate locally with a self-contained ASN.1/DER reader — subject/issuer distinguished names, validity window (UTC and Europe/Amsterdam, with a factual days-remaining note), serial, signature and public-key algorithms, key usage / extended key usage, Subject Alternative Names, basic constraints, SHA-1/SHA-256 fingerprints, and the OIDs of any extensions left undecoded. It is parse-only and informational: it does not verify the signature, chain, trust, or revocation and never contacts a CA, OCSP responder, or CRL.
+- JSON Formatter & Inspector: pretty-print (2/4/tab indent) or minify JSON, validate with a precise line:column error and excerpt, sort keys recursively, format newline-delimited JSON (JSONL/NDJSON) with a record count, flatten to dotted leaf paths for nested-log triage, escape/unescape JSON string values, and see size/depth/key statistics. String values that look like Base64 or a JWT are decoded as an informational preview only: nothing is executed, verified, or classified.
+- Certificate (PEM / X.509) Inspector: parse a PEM or Base64 X.509 certificate locally with a self-contained ASN.1/DER reader: subject/issuer distinguished names, validity window (UTC and Europe/Amsterdam, with a factual days-remaining note), serial, signature and public-key algorithms, key usage / extended key usage, Subject Alternative Names, basic constraints, SHA-1/SHA-256 fingerprints, and the OIDs of any extensions left undecoded. It is parse-only and informational: it does not verify the signature, chain, trust, or revocation and never contacts a CA, OCSP responder, or CRL.
 
 ## [1.3.0] - 2026-08-01
 
 ### Added
 
-- Unicode & Homoglyph Inspector: inspect text character-by-character (code point, Unicode general category, script, ASCII), report the writing scripts present and flag mixed-script runs and common confusables, surface invisible/bidirectional/control characters with their positions, show NFC/NFKC normalization, and independently decode backslash/percent/HTML-entity escapes and Punycode (IDN) hostnames. Factual observations only — no verdict.
+- Unicode & Homoglyph Inspector: inspect text character-by-character (code point, Unicode general category, script, ASCII), report the writing scripts present and flag mixed-script runs and common confusables, surface invisible/bidirectional/control characters with their positions, show NFC/NFKC normalization, and independently decode backslash/percent/HTML-entity escapes and Punycode (IDN) hostnames. Factual observations only, no verdict.
 - Entropy & Byte Analyzer: measure Shannon entropy (bits/byte and normalized) and per-chunk sliding-window entropy of text or of decoded hex/Base64 bytes, with byte statistics (length, printable ratio, unique/null bytes, most/least common bytes) and plain guidance on what entropy ranges typically mean. Informational only.
-- IP & CIDR Helper: calculate IPv4/IPv6 subnet details (network, broadcast, usable host range, netmask/wildcard, counts, compressed/expanded forms), classify an address (private, loopback, link-local, multicast, documentation, reserved, or global unicast), and check whether an address falls inside a CIDR range — all locally, no verdict.
+- IP & CIDR Helper: calculate IPv4/IPv6 subnet details (network, broadcast, usable host range, netmask/wildcard, counts, compressed/expanded forms), classify an address (private, loopback, link-local, multicast, documentation, reserved, or global unicast), and check whether an address falls inside a CIDR range, all locally, no verdict.
 
 ## [1.2.4] - 2026-08-01
 
 ### Added
 
-- Email Header Parser: paste a raw email header block and get a phishing-triage view — key fields (with MIME encoded-word decoding), the `Received` hop chain ordered origin→delivery with per-hop delays and timestamps in UTC and Europe/Amsterdam, a reported SPF/DKIM/DMARC/ARC authentication summary, and neutral indicator notes (From vs Return-Path/Reply-To domain, extracted IPs/domains). It is informational only — authentication results are self-reported by the receiving servers and there is no verdict.
+- Email Header Parser: paste a raw email header block and get a phishing-triage view: key fields (with MIME encoded-word decoding), the `Received` hop chain ordered origin→delivery with per-hop delays and timestamps in UTC and Europe/Amsterdam, a reported SPF/DKIM/DMARC/ARC authentication summary, and neutral indicator notes (From vs Return-Path/Reply-To domain, extracted IPs/domains). It is informational only: authentication results are self-reported by the receiving servers and there is no verdict.
 
 ## [1.2.3] - 2026-08-01
 
 ### Added
 
-- SIEM Query Wizard: assemble observations (fields/operators/values, AND/OR logic, an IOC list, and a time window) and generate safely-quoted starting queries for Splunk SPL, Microsoft Kusto KQL, Elastic KQL, Elastic EQL, Lucene, and grep/regex, plus Sigma (YAML) and Wazuh (XML) detection-rule skeletons. A quick scratchpad path turns a pasted IOC list or field/value into quoted expressions instantly. It never connects to a SIEM — every output is a starting point to adapt.
+- SIEM Query Wizard: assemble observations (fields/operators/values, AND/OR logic, an IOC list, and a time window) and generate safely-quoted starting queries for Splunk SPL, Microsoft Kusto KQL, Elastic KQL, Elastic EQL, Lucene, and grep/regex, plus Sigma (YAML) and Wazuh (XML) detection-rule skeletons. A quick scratchpad path turns a pasted IOC list or field/value into quoted expressions instantly. It never connects to a SIEM. Every output is a starting point to adapt.
 
 ## [1.2.2] - 2026-07-31
 
 ### Added
 
-- Windows Artifact Converters: a set of everyday Windows/AD converters — SID (binary ↔ string), GUID byte-order, FILETIME/AD timestamps, Chrome/WebKit time, Unix seconds/milliseconds, access-mask flag decoding, logon-type lookup, and integrity-level lookup. Time values are shown in UTC and Europe/Amsterdam.
+- Windows Artifact Converters: a set of everyday Windows/AD converters: SID (binary ↔ string), GUID byte-order, FILETIME/AD timestamps, Chrome/WebKit time, Unix seconds/milliseconds, access-mask flag decoding, logon-type lookup, and integrity-level lookup. Time values are shown in UTC and Europe/Amsterdam.
 
 ## [1.2.1] - 2026-07-31
 
 ### Added
 
-- Strings Extractor: pull readable ASCII and UTF-16 (LE/BE) strings — with byte offsets — out of an uploaded file or pasted hex/base64 bytes, surface any URLs, paths, and other indicators found inside, and export as CSV/JSON. Everything is read locally; nothing is uploaded.
+- Strings Extractor: pull readable ASCII and UTF-16 (LE/BE) strings (with byte offsets) out of an uploaded file or pasted hex/base64 bytes, surface any URLs, paths, and other indicators found inside, and export as CSV/JSON. Everything is read locally; nothing is uploaded.
 
 ## [1.2.0] - 2026-07-31
 
@@ -223,16 +239,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- The Content-Security-Policy `script-src` now includes `'wasm-unsafe-eval'` — only so the sandbox's WebAssembly VM can be instantiated. `unsafe-eval`/`unsafe-inline` remain absent and `connect-src 'none'` is unchanged; the QuickJS build embeds its WASM, so nothing is fetched at runtime.
+- The Content-Security-Policy `script-src` now includes `'wasm-unsafe-eval'`, only so the sandbox's WebAssembly VM can be instantiated. `unsafe-eval`/`unsafe-inline` remain absent and `connect-src 'none'` is unchanged; the QuickJS build embeds its WASM, so nothing is fetched at runtime.
 
 ## [1.1.0] - 2026-07-31
 
 ### Added
 
 - IOC Extractor & Normalizer: extract, validate, deduplicate, and normalize indicators (IPv4/IPv6, domains, URLs, MD5/SHA-1/SHA-256, emails, CVEs, Windows paths and registry keys) from free text, with defang/refang, per-type grouping, source line numbers, and CSV/JSON export. Recognition is kept separate from validation, and nothing is labelled malicious.
-- PowerShell EncodedCommand Decoder: recognise `-e`/`-enc`/`-EncodedCommand`, decode the Base64 payload as UTF-16LE, and show the script alongside a hex/bytes view, printable strings, extracted indicators/cmdlets, and a best-effort de-obfuscation view. It decodes only — it never executes anything.
-- Windows Event XML Parser: turn pasted Windows Event XML (Event Viewer / Sysmon) or exported JSON into a structured triage summary — key fields highlighted (Event ID, provider, computer, user/SID, process/parent, command line, timestamps in UTC and Europe/Amsterdam) plus a full captured-field table. XML is parsed with the browser's DOMParser (XXE-safe).
-- Windows Command-Line Analyzer: break a pasted command line into executable, tokenized arguments, interpreter flags (with explanations), environment variables, indicators, and LOLBin recognition, decoding any inline `-EncodedCommand` — all as informative hints, never a verdict.
+- PowerShell EncodedCommand Decoder: recognise `-e`/`-enc`/`-EncodedCommand`, decode the Base64 payload as UTF-16LE, and show the script alongside a hex/bytes view, printable strings, extracted indicators/cmdlets, and a best-effort de-obfuscation view. It decodes only, and never executes anything.
+- Windows Event XML Parser: turn pasted Windows Event XML (Event Viewer / Sysmon) or exported JSON into a structured triage summary: key fields highlighted (Event ID, provider, computer, user/SID, process/parent, command line, timestamps in UTC and Europe/Amsterdam) plus a full captured-field table. XML is parsed with the browser's DOMParser (XXE-safe).
+- Windows Command-Line Analyzer: break a pasted command line into executable, tokenized arguments, interpreter flags (with explanations), environment variables, indicators, and LOLBin recognition, decoding any inline `-EncodedCommand`, all as informative hints, never a verdict.
 - Zeek/Suricata Log Explorer: load pasted Zeek (TSV/JSON) or Suricata EVE JSON, auto-detect the format, summarise unique hosts/domains/JA3 fingerprints and top flows, normalise timestamps to UTC, filter records with a small query grammar, and export the filtered rows as CSV/JSON.
 
 ### Fixed
@@ -243,13 +259,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Six new tools: Hex, URL encode/decode, JWT inspection (no signature verification), Hash (MD5 + SHA-1/256/384/512 via Web Crypto, labelled where non-cryptographic), Defang/refang IOCs, and a Timestamp converter (Unix, Windows FILETIME, human date-times in UTC and Europe/Amsterdam) — each with test vectors.
+- Six new tools: Hex, URL encode/decode, JWT inspection (no signature verification), Hash (MD5 + SHA-1/256/384/512 via Web Crypto, labelled where non-cryptographic), Defang/refang IOCs, and a Timestamp converter (Unix, Windows FILETIME, human date-times in UTC and Europe/Amsterdam), each with test vectors.
 - Modular theme system with four built-in themes (Terminal, Slate, Frost, High contrast), each with dark and light modes, switchable from the top bar and designed so future plugins can register their own.
 - Inline-SVG tool icons, a console-style home landing, and a terminal-style input/output surface for tools.
 - Strict production Content-Security-Policy (no `unsafe-eval`/`unsafe-inline`) and security headers, shipped as `public/_headers` and a matching nginx snippet.
 - GitHub Actions CI (typecheck, lint, tests, `npm audit`, build) with least-privilege permissions and commit-pinned actions, plus a Dependabot config.
 - A no-network test proving the tools make no network calls, and a Content-Security-Policy smoke test against the production build.
-- Docker self-hosting: a multi-stage image (nginx, non-root, healthcheck) that bakes in the security headers and SPA fallback, published to GHCR as a multi-architecture image (linux/amd64, arm64, arm/v7, arm/v6 — including older Raspberry Pi models), plus a `docker-compose.yml`.
+- Docker self-hosting: a multi-stage image (nginx, non-root, healthcheck) that bakes in the security headers and SPA fallback, published to GHCR as a multi-architecture image (linux/amd64, arm64, arm/v7, arm/v6, including older Raspberry Pi models), plus a `docker-compose.yml`.
 - An SPA deep-link fallback (`public/_redirects`) and a Deployment/Self-hosting guide in the README covering Cloudflare Pages, Netlify, Vercel, GitHub Pages, and Docker.
 
 ### Changed
