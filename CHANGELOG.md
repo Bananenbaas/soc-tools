@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.13] - 2026-12-11
+
+### Security
+
+- The nginx image that serves the application moved from 1.27-alpine to 1.29-alpine, and the pinned digest of the node:24-alpine build image was refreshed to the current rebuild. Both digests were resolved from the registry and checked against the tag they claim to be. The 1.8.12 release was the first to watch these images at all, and this is what that watch found.
+- Updated the pinned commit hash of actions/setup-node to 7.2.0.
+
+### Changed
+
+- Docker major updates for the build image are no longer requested. The build stage tracks the Node version that the workflows and the local gate use, which is the active long term support line, and raising one without the other would make the container build stop matching continuous integration. The restriction is documented in `.github/dependabot.yml`.
+
 ## [1.8.12] - 2026-12-11
 
 ### Security

@@ -24,6 +24,12 @@ updates:
       docker:
         patterns:
           - "*"
+    ignore:
+      # The build stage stays on the Node version that the workflows and the local gate use,
+      # which is the active LTS line. Raise it here and in the workflows at the same time.
+      - dependency-name: node
+        update-types:
+          - version-update:semver-major
   - package-ecosystem: github-actions
     directory: /
     schedule:
