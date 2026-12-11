@@ -1,6 +1,6 @@
 # De build-output (dist/) is arch-neutraal, dus de Node-build draait op de builder-arch
 # ($BUILDPLATFORM) i.p.v. geëmuleerd per doel-arch. Alleen de nginx-runtime is per arch.
-FROM --platform=$BUILDPLATFORM node:24-alpine@sha256:f70403e87646dc51b45295f4b8b70cdad0b63d2297c4c9899119b03f7af7a6b3 AS build
+FROM --platform=$BUILDPLATFORM node:25-alpine@sha256:bdf2cca6fe3dabd014ea60163eca3f0f7015fbd5c7ee1b0e9ccb4ced6eb02ef4 AS build
 
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -8,7 +8,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+FROM nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
 
 COPY deploy/nginx.conf /etc/nginx/nginx.conf
 COPY deploy/nginx-headers.conf /etc/nginx/snippets/security-headers.conf
