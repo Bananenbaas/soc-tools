@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.14] - 2026-12-11
+
+### Fixed
+
+- The weekly ATT&CK catalog refresh completes again. The branch push that 1.8.11 repaired turned out to hide a second blocker: the last step asked GitHub Actions to open a pull request, and the repository does not allow workflows to do that. The job now pushes the refreshed catalog to its branch and writes a run summary with the line counts and a link that opens the pull request in one click. Opening it stays with a person on purpose, because the repository switch that would let a workflow create a pull request also lets a workflow approve one.
+
+### Changed
+
+- The catalog refresh job no longer requests `pull-requests: write`, and it no longer needs a token in its environment. Write access to the repository contents is all it uses.
+
 ## [1.8.13] - 2026-12-11
 
 ### Security
