@@ -23,6 +23,7 @@ jobs:
       - name: Open catalog update pull request
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: chore/attack-catalog-refresh
         run: |
           if git diff --quiet -- src/tools/mitre/attack-catalog.ts; then
             echo 'The ATT&CK catalog is already current.'
@@ -32,8 +33,16 @@ jobs:
           removed=$(git diff --numstat -- src/tools/mitre/attack-catalog.ts | awk '{print $2}')
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git checkout -B chore/attack-catalog-refresh
+          git checkout -B "$BRANCH"
           git add src/tools/mitre/attack-catalog.ts
           git commit -m 'Update ATT&CK technique catalog'
-          git push --force-with-lease origin chore/attack-catalog-refresh
-          gh pr create --base main --head chore/attack-catalog-refresh --title 'Update ATT&CK technique catalog' --body "Refresh the bundled Enterprise ATT&CK technique catalog from the official MITRE STIX data.\n\nCatalog file diff: ${added} added line(s), ${removed} removed line(s)."
+          # The checkout only fetches main, so a lease has no baseline for this branch and the
+          # push is rejected as stale. The branch holds nothing but regenerated upstream data,
+          # so overwriting it is safe.
+          git push --force origin "$BRANCH"
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            echo "Pull request for $BRANCH is already open and now carries the refreshed catalog."
+            exit 0
+          fi
+          body=$(printf 'Refresh the bundled Enterprise ATT&CK technique catalog from the official MITRE STIX data.\n\nCatalog file diff: %s added line(s), %s removed line(s).' "$added" "$removed")
+          gh pr create --base main --head "$BRANCH" --title 'Update ATT&CK technique catalog' --body "$body"
