@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.15] - 2026-12-23
+
+### Security
+
+- Updated the transitive semver package to 7.8.6, closing a moderate denial of service advisory in range parsing (GHSA-rfgr-cjwv-66j6). Development tooling only.
+
+### Changed
+
+- Empty values in the email header, entropy, evidence timeline and network log tools now show a plain hyphen, both on screen and in copied text.
+- Dependency maintenance: vue-i18n 11.5.0, vue-router 5.7.1, Vite 8.4.3 and ESLint 10.17.0.
+- The container image now runs on nginx 1.31-alpine.
+- Refreshed the bundled Enterprise ATT&CK technique catalog from the official MITRE data.
+
 ## [1.8.14] - 2026-12-11
 
 ### Fixed

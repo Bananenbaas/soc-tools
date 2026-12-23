@@ -20,7 +20,7 @@ function byteLabel(item: ByteFrequency): string {
 }
 
 function byteList(items: ByteFrequency[]): string {
-  return items.map(byteLabel).join(', ') || '—'
+  return items.map(byteLabel).join(', ') || '-'
 }
 
 function bar(entropy: number, width = 24): string {

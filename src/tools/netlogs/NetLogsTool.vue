@@ -43,7 +43,7 @@ function setSort(key: keyof FlowSummary) {
 
 function summaryText(): string {
   if (!result.value) return ''
-  const values = (items: Array<{ value: string; count: number }>) => items.map((item) => `${item.value} ×${item.count}`).join(', ') || '—'
+  const values = (items: Array<{ value: string; count: number }>) => items.map((item) => `${item.value} ×${item.count}`).join(', ') || '-'
   return `${t('tools.netlogs.records')}: ${filtered.value.length}\n${t('tools.netlogs.format')}: ${t(`tools.netlogs.formats.${result.value.format}`)}\n${t('tools.netlogs.skipped')}: ${result.value.skippedCount}\n${t('tools.netlogs.hosts')}: ${values(result.value.unique.hosts)}\n${t('tools.netlogs.domains')}: ${values(result.value.unique.domains)}\nJA3/JA3S: ${values(result.value.unique.ja3)}`
 }
 
@@ -53,7 +53,7 @@ function exportFile(format: 'csv' | 'json') {
   const blob = new Blob([contents], { type: format === 'csv' ? 'text/csv;charset=utf-8' : 'application/json;charset=utf-8' })
   const url = URL.createObjectURL(blob); const anchor = document.createElement('a'); anchor.href = url; anchor.download = `network-logs.${format}`; anchor.click(); URL.revokeObjectURL(url)
 }
-function display(record: NetLogRecord, key: keyof NetLogRecord): string { const value = record[key]; return value === undefined || typeof value === 'object' ? '—' : String(value) }
+function display(record: NetLogRecord, key: keyof NetLogRecord): string { const value = record[key]; return value === undefined || typeof value === 'object' ? '-' : String(value) }
 </script>
 
 <template>
@@ -67,7 +67,7 @@ function display(record: NetLogRecord, key: keyof NetLogRecord): string { const 
       <div v-if="result" class="results" aria-live="polite">
         <label class="filter-label" for="netlogs-filter">{{ t('tools.netlogs.filter') }}<input id="netlogs-filter" v-model="filter" type="search" :placeholder="t('tools.netlogs.filterPlaceholder')" aria-describedby="netlogs-filter-help"></label><p id="netlogs-filter-help" class="filter-help">{{ t('tools.netlogs.filterHelp') }}</p>
         <section class="summary" :aria-label="t('tools.netlogs.summary')"><h2>{{ t('tools.netlogs.summary') }}</h2><pre>{{ summaryText() }}</pre></section>
-        <section><h2>{{ t('tools.netlogs.topFlows') }}</h2><div class="table-scroll"><table><thead><tr><th v-for="key in (['src_ip','dest_ip','dest_port','proto','count','bytes'] as const)" :key="key" scope="col"><button type="button" @click="setSort(key)">{{ t(`tools.netlogs.columns.${key}`) }}<span v-if="sortKey === key" aria-hidden="true"> {{ sortAscending ? '↑' : '↓' }}</span></button></th></tr></thead><tbody><tr v-for="flow in sortedFlows" :key="`${flow.src_ip}-${flow.dest_ip}-${flow.dest_port}-${flow.proto}`"><td>{{ flow.src_ip || '—' }}</td><td>{{ flow.dest_ip || '—' }}</td><td>{{ flow.dest_port ?? '—' }}</td><td>{{ flow.proto || '—' }}</td><td>{{ flow.count }}</td><td>{{ flow.bytes }}</td></tr></tbody></table></div></section>
+        <section><h2>{{ t('tools.netlogs.topFlows') }}</h2><div class="table-scroll"><table><thead><tr><th v-for="key in (['src_ip','dest_ip','dest_port','proto','count','bytes'] as const)" :key="key" scope="col"><button type="button" @click="setSort(key)">{{ t(`tools.netlogs.columns.${key}`) }}<span v-if="sortKey === key" aria-hidden="true"> {{ sortAscending ? '↑' : '↓' }}</span></button></th></tr></thead><tbody><tr v-for="flow in sortedFlows" :key="`${flow.src_ip}-${flow.dest_ip}-${flow.dest_port}-${flow.proto}`"><td>{{ flow.src_ip || '-' }}</td><td>{{ flow.dest_ip || '-' }}</td><td>{{ flow.dest_port ?? '-' }}</td><td>{{ flow.proto || '-' }}</td><td>{{ flow.count }}</td><td>{{ flow.bytes }}</td></tr></tbody></table></div></section>
         <section><h2>{{ t('tools.netlogs.rows', { count: filtered.length }) }}</h2><div class="table-scroll records-table"><table><thead><tr><th v-for="key in (['timestampUtc','src_ip','dest_ip','src_port','dest_port','proto','event_type','service','alert_signature','domain','ja3','ja3s'] as const)" :key="key" scope="col">{{ t(`tools.netlogs.columns.${key}`) }}</th></tr></thead><tbody><tr v-for="(record, index) in filtered" :key="index"><td v-for="key in (['timestampUtc','src_ip','dest_ip','src_port','dest_port','proto','event_type','service','alert_signature','domain','ja3','ja3s'] as const)" :key="key">{{ display(record, key) }}</td></tr></tbody></table></div></section>
       </div>
     </div>
